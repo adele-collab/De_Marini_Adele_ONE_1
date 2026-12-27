@@ -11,5 +11,5 @@ Sito: https://adele-collab.github.io/De_Marini_Adele_ONE_1/
 - `modelli/occhiali.glb` – modello 3D, ricavato dal file Rhino
 - `js/vendor/` – libreria three.js (licenza MIT)
 - `img/` – immagini usate nella pagina
-- `fonts/` – Stack Sans Text, IBM Plex Mono, Special Gothic Condensed One (licenza SIL OFL)
+- `fonts/` – Stack Sans Text, Lilex, Cossette Titre (licenza SIL OFL)
 - `progetto-grafico/` – le tavole originali esportate in PNG
