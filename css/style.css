@@ -1,0 +1,90 @@
+@font-face{font-family:"Stack Sans Text";src:url(../fonts/stack-sans-text-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(../fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Special Gothic Condensed One";src:url(../fonts/special-gothic-condensed-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+
+:root{
+  --nero:#000; --bianco:#fff; --grigio:#ebebeb; --grigio-footer:#d9d9d9;
+  --margine:clamp(24px,7vw,132px);
+  --titoli:"Stack Sans Text",Arial,sans-serif;
+  --testo:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bianco);color:var(--nero);font:400 18px/22px var(--testo);overflow-x:hidden}
+h1,h2,h3,.motto{font-family:var(--titoli);font-weight:700}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--nero);outline-offset:4px}
+
+/* Apertura */
+.hero{position:relative;height:clamp(480px,54.8vw,1000px);overflow:hidden;background:#c6c6c6}
+.hero-foto{width:100%;height:100%;object-fit:cover;object-position:13.6% center}
+.logo{position:absolute;left:44px;top:36px;font:400 28px/30px "Special Gothic Condensed One",Arial,sans-serif;text-decoration:none}
+.motto{position:absolute;left:7.8vw;top:11.7vw;font-size:clamp(36px,4.45vw,85px);line-height:1;text-align:center}
+.menu-btn{position:absolute;right:60px;top:98px;z-index:3;width:52px;height:46px;border:0;background:none;color:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:4.5px;padding:0 10px}
+.menu-btn span{display:block;height:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.menu{position:absolute;right:60px;top:98px;z-index:2;background:var(--grigio);padding:62px 28px 24px;min-width:220px}
+.menu a{display:block;padding:10px 0;text-decoration:none}
+.menu a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* Introduzione */
+.intro{padding:108px 24px 0;text-align:center}
+.intro p{max-width:700px;margin:0 auto 38px}
+.freccia{display:inline-block;padding:8px 16px}
+
+/* Presentazione */
+.bio{display:grid;grid-template-columns:50.6% 1fr;padding-top:clamp(110px,14.6vw,260px);row-gap:clamp(72px,13vw,240px)}
+h1{padding-left:var(--margine);font-size:clamp(46px,6.7vw,129px);line-height:1.05}
+.bio p{background:var(--grigio);padding:4px 24px 4px 0}
+.bio-chi{align-self:center}
+.bio-chi span{display:block;max-width:590px}
+.bio-passioni{grid-column:1/-1;margin-left:var(--margine)}
+.bio-passioni span{display:block;max-width:590px}
+
+/* Skills */
+.skills{padding-top:clamp(110px,25vw,420px)}
+.skills h2{padding-left:var(--margine);font-size:clamp(44px,4.15vw,80px);line-height:1.1;margin-bottom:44px}
+.fascia{width:max-content;min-width:360px;max-width:100%;padding:4px 64px 6px var(--margine);background:var(--grigio);font-size:30px;line-height:32px}
+.riquadro{margin:11px 24px 0 var(--margine);max-width:730px;padding:2px 14px 4px 0;background:var(--grigio)}
+.icone{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:48px 24px 66px calc(var(--margine) - 1px)}
+
+/* Progetti */
+.progetti{padding-top:clamp(110px,15.5vw,280px)}
+.progetti h2{padding:0 24px 0 var(--margine);font-size:clamp(48px,8.85vw,170px);line-height:1.1}
+.progetto{display:grid;grid-template-columns:42% 1fr;grid-template-rows:1fr auto;padding-right:clamp(24px,7.9vw,150px);margin-top:clamp(72px,5.5vw,110px)}
+.progetto+.progetto{margin-top:clamp(96px,20vw,380px)}
+.progetto .fascia{align-self:end;min-width:min(365px,100%);padding-right:40px;margin-bottom:clamp(40px,6vw,110px)}
+.progetto p{grid-column:1;margin-left:var(--margine);max-width:409px;padding-right:24px}
+.progetto img{grid-column:2;grid-row:1/3;width:100%;align-self:center}
+
+/* Piè di pagina */
+footer{display:flex;justify-content:space-between;align-items:center;gap:32px;margin-top:clamp(110px,14vw,260px);padding:96px 9vw 96px 11.4vw;background:var(--grigio-footer)}
+footer strong{display:block;font-weight:600;font-size:24px;line-height:30px;margin-bottom:12px}
+footer nav{display:flex;flex-wrap:wrap;gap:16px 94px}
+footer a{text-decoration:none}
+
+@media (max-width:1200px){.progetto .fascia{min-width:0;padding-right:20px;font-size:26px}}
+@media (max-width:900px){
+  body{font-size:16px;line-height:22px}
+  .hero{height:min(86vh,640px)}
+  .hero-foto{object-position:59% center}
+  .logo{left:24px;top:24px;color:var(--bianco)}
+  .menu-btn,.menu{right:14px;top:16px}
+  .motto{left:24px;top:auto;bottom:28px;color:var(--bianco);text-align:left}
+  .intro{padding-top:72px}
+  .bio{display:block}
+  .bio p{margin:40px 0 0 var(--margine);padding:10px 24px 10px 12px}
+  .fascia{min-width:0;padding-right:28px;font-size:26px}
+  .riquadro{padding:10px 12px}
+  .progetto{display:block;padding-right:0}
+  .progetto .fascia{margin-bottom:28px;min-width:0}
+  .progetto img{padding:0 24px;margin-top:32px}
+  .progetto p{margin-right:24px;max-width:560px}
+  footer{padding:56px 24px;align-items:flex-start}
+  footer nav{gap:14px 32px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu-btn span{transition:none}}
