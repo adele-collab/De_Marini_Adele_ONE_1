@@ -6,6 +6,7 @@ import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 // Da modificare a piacere
 const VELOCITA = 0.45;      // giri: radianti al secondo
 const INCLINAZIONE = 0.28;  // quanto si vedono dall'alto
+const PENDENZA = -0.38;      // diagonale: scende verso destra
 const ASPETTO = {           // colore, opacità di fronte, opacità sui bordi
   lente:    ['#a9adb3', 0.26, 0.85],
   telaio:   ['#83878d', 0.40, 0.90],
@@ -47,7 +48,10 @@ function plastica([colore, alfa, bordo]) {
 
 const perno = new THREE.Group();
 perno.rotation.set(INCLINAZIONE, -0.6, 0);
-scena.add(perno);
+const asse = new THREE.Group();
+asse.rotation.z = PENDENZA;
+asse.add(perno);
+scena.add(asse);
 
 let visibile = false, trascina = false, x0 = 0, y0 = 0, spinta = 0, ultimo = 0;
 
@@ -60,7 +64,7 @@ function misura() {
   camera.aspect = l / a;
   // distanza a cui il modello resta intero in ogni posizione
   const v = THREE.MathUtils.degToRad(camera.fov / 2), o = Math.atan(Math.tan(v) * camera.aspect);
-  camera.position.z = Math.max(1.27 / Math.sin(o), 0.95 / Math.sin(v));
+  camera.position.z = Math.max(1.27 / Math.sin(o), 1.15 / Math.sin(v));
   camera.updateProjectionMatrix();
   disegna();
 }
