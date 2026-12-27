@@ -89,7 +89,7 @@
 <script type="module">
   // il 3D si carica solo quando ci si avvicina alla sezione
   const osserva = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { osserva.disconnect(); import('./js/occhiali.js?v=9'); }
+    if (e.isIntersecting) { osserva.disconnect(); import('./js/occhiali.js?v=10'); }
   }, { rootMargin: '800px' });
   osserva.observe(document.getElementById('occhiali'));
 </script>

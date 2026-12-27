@@ -4,7 +4,9 @@ import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 
 // Da modificare a piacere
-const VELOCITA = 0.45;      // giri: radianti al secondo
+const VELOCITA = 0.3;       // rotazione lenta: radianti al secondo
+const PAUSA = 3;            // secondi in cui resta fermo dopo che lo si è girato
+const RIPRESA = 2.5;        // secondi per tornare gradualmente alla rotazione
 const INCLINAZIONE = 0.28;  // quanto si vedono dall'alto
 const PENDENZA = 0;          // 0 = dritti; -0.38 = in diagonale
 const ASPETTO = {           // colore, opacità di fronte, opacità sui bordi
@@ -53,7 +55,7 @@ asse.rotation.z = PENDENZA;
 asse.add(perno);
 scena.add(asse);
 
-let visibile = false, trascina = false, x0 = 0, y0 = 0, spinta = 0, ultimo = 0;
+let visibile = false, trascina = false, x0 = 0, y0 = 0, ultimo = 0, attesa = 0, ritmo = 1, fase = 0;
 
 function disegna() { renderer.render(scena, camera); }
 
@@ -72,12 +74,14 @@ function misura() {
 function passo(t) {
   const dt = Math.min((t - ultimo) / 1000, 0.05);
   ultimo = t;
-  if (!trascina) {
-    perno.rotation.y += ((fermo ? 0 : VELOCITA) + spinta) * dt;
-    spinta *= Math.exp(-2.5 * dt);
-    perno.rotation.x += (INCLINAZIONE - perno.rotation.x) * Math.min(1, dt * 1.5);
-    perno.position.y = fermo ? 0 : Math.sin(t / 1400) * 0.035;
-  }
+  if (trascina) { attesa = PAUSA; ritmo = 0; }
+  else if (attesa > 0) attesa -= dt;
+  else ritmo = Math.min(1, ritmo + dt / RIPRESA);
+  const k = fermo ? 0 : ritmo * ritmo * (3 - 2 * ritmo); // partenza morbida
+  perno.rotation.y += VELOCITA * k * dt;
+  perno.rotation.x += (INCLINAZIONE - perno.rotation.x) * Math.min(1, dt * 0.8 * k);
+  fase += dt * k;
+  perno.position.y = Math.sin(fase / 1.4) * 0.035;
   disegna();
 }
 
@@ -85,7 +89,7 @@ function aggiorna() { renderer.setAnimationLoop(visibile && !document.hidden ? p
 
 const el = renderer.domElement;
 el.addEventListener('pointerdown', (e) => {
-  trascina = true; spinta = 0; x0 = e.clientX; y0 = e.clientY; el.setPointerCapture(e.pointerId);
+  trascina = true; x0 = e.clientX; y0 = e.clientY; el.setPointerCapture(e.pointerId);
 });
 el.addEventListener('pointermove', (e) => {
   if (!trascina) return;
@@ -93,7 +97,6 @@ el.addEventListener('pointermove', (e) => {
   x0 = e.clientX; y0 = e.clientY;
   perno.rotation.y += dx * 0.009;
   perno.rotation.x = THREE.MathUtils.clamp(perno.rotation.x + dy * 0.006, -0.7, 0.9);
-  spinta = THREE.MathUtils.clamp(dx * 0.25, -5, 5);
 });
 for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => { trascina = false; });
 
