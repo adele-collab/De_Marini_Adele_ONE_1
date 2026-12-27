@@ -100,7 +100,7 @@ modello.traverse((o) => {
   o.renderOrder = { cerniere: 0, aste: 1, telaio: 2, lente: 3 }[o.name];
 });
 perno.add(modello);
-riquadro.append(el);
+riquadro.replaceChildren(el); // toglie l’immagine fissa, che resta solo dove il 3D non è disponibile
 new ResizeObserver(misura).observe(riquadro);
 misura();
 new IntersectionObserver(([e]) => { visibile = e.isIntersecting; aggiorna(); }).observe(riquadro);
