@@ -9,7 +9,7 @@
 <meta property="og:description" content="La mia visione, il mio Design.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/stack-sans-text-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
 
   <section class="skills" id="skills">
     <h2>Skills</h2>
-    <div class="occhiali" id="occhiali" role="img" aria-label="Modello 3D di occhiali in plastica trasparente grigia, in rotazione"><img src="img/occhiali.webp" alt="" width="1428" height="1299" loading="lazy"></div>
+    <div class="occhiali" id="occhiali" role="img" aria-label="Modello 3D di occhiali in plastica trasparente grigia, in rotazione"><img src="img/occhiali.webp?v=9" alt="" width="1428" height="1299" loading="lazy"></div>
     <h3 class="fascia">Programmi</h3>
     <p class="riquadro">Durante il mio percorso scolastico ho acquisito conoscenze di Software come AutoCad 2D, Sketchup e ArchiCad, mentre oggigiorno lavoro con programmi Adobe come Illustrator, Indesign e Photoshop, inoltre per la modellazione 3D utilizzo Rhinoceros.</p>
     <ul class="icone">
@@ -84,12 +84,12 @@
   <nav aria-label="Menu a piè di pagina"><a href="#progetti">Progetti</a><a href="#skills">Skills</a></nav>
 </footer>
 
-<script src="js/menu.js"></script>
+<script src="js/menu.js?v=9"></script>
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 <script type="module">
   // il 3D si carica solo quando ci si avvicina alla sezione
   const osserva = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { osserva.disconnect(); import('./js/occhiali.js'); }
+    if (e.isIntersecting) { osserva.disconnect(); import('./js/occhiali.js?v=9'); }
   }, { rootMargin: '800px' });
   osserva.observe(document.getElementById('occhiali'));
 </script>

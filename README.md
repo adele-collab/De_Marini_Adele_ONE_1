@@ -13,3 +13,5 @@ Sito: https://adele-collab.github.io/De_Marini_Adele_ONE_1/
 - `img/` – immagini usate nella pagina
 - `fonts/` – Stack Sans Text, Lilex, Cossette Titre (licenza SIL OFL)
 - `progetto-grafico/` – le tavole originali esportate in PNG
+
+Quando si modifica un file CSS, JS o un'immagine, aumentare il numero `?v=` accanto al suo nome in `index.html`: così i visitatori vedono subito la versione nuova.
