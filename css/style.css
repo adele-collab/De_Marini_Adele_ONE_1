@@ -46,11 +46,16 @@ h1{padding-left:var(--margine);font-size:clamp(46px,6.7vw,129px);line-height:1.0
 .bio-passioni span{display:block;max-width:590px}
 
 /* Skills */
-.skills{padding-top:clamp(110px,25vw,420px)}
+.skills{position:relative;padding-top:clamp(110px,25vw,420px)}
 .skills h2{padding-left:var(--margine);font-size:clamp(44px,4.15vw,80px);line-height:1.1;margin-bottom:44px}
 .fascia{width:max-content;min-width:360px;max-width:100%;padding:4px 64px 6px var(--margine);background:var(--grigio);font-size:30px;line-height:32px}
-.riquadro{margin:11px 24px 0 var(--margine);max-width:730px;padding:2px 14px 4px 0;background:var(--grigio)}
+.riquadro{margin:11px 24px 0 var(--margine);max-width:min(730px,56vw);padding:2px 14px 4px 0;background:var(--grigio)}
 .icone{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:48px 24px 66px calc(var(--margine) - 1px)}
+
+/* Occhiali 3D, nello spazio libero a destra */
+.occhiali{position:absolute;right:0;left:calc(var(--margine) + min(730px,56vw));top:clamp(40px,11vw,220px);height:clamp(380px,42vw,640px)}
+.occhiali canvas{display:block;cursor:grab;touch-action:pan-y}
+.occhiali canvas:active{cursor:grabbing}
 
 /* Progetti */
 .progetti{padding-top:clamp(110px,15.5vw,280px)}
@@ -79,7 +84,8 @@ footer a{text-decoration:none}
   .bio{display:block}
   .bio p{margin:40px 0 0 var(--margine);padding:10px 24px 10px 12px}
   .fascia{min-width:0;padding-right:28px;font-size:26px}
-  .riquadro{padding:10px 12px}
+  .riquadro{padding:10px 12px;max-width:730px}
+  .occhiali{position:static;height:min(78vw,460px);margin:-16px 0 24px}
   .progetto{display:block;padding-right:0}
   .progetto .fascia{margin-bottom:28px;min-width:0}
   .progetto img{padding:0 24px;margin-top:32px}
