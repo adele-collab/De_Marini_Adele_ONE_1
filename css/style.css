@@ -76,7 +76,7 @@ h1{position:relative}
 .giradischi{width:100%;height:clamp(280px,55vw,1050px);object-fit:cover;margin-top:clamp(96px,27vw,520px)}
 
 /* Piè di pagina */
-footer{display:flex;justify-content:space-between;align-items:center;gap:32px;margin-top:clamp(48px,8.3vw,160px);padding:96px 9vw 96px 11.4vw;background:var(--grigio-footer)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:96px 9vw 96px 11.4vw;background:var(--grigio-footer)}
 footer strong{display:block;font-weight:600;font-size:24px;line-height:30px;margin-bottom:12px}
 footer nav{display:flex;flex-wrap:wrap;gap:16px 94px}
 footer a{text-decoration:none}
@@ -84,12 +84,12 @@ footer a{text-decoration:none}
 @media (max-width:1200px){.progetto .fascia{min-width:0;padding-right:20px;font-size:26px}}
 @media (max-width:900px){
   body{font-size:16px;line-height:22px}
-  .hero{height:min(86vh,640px)}
-  .hero-foto{object-position:59% center}
+  .hero{--alta:max(clamp(440px,70vh,560px),57vw);height:var(--alta)}
+  .hero-foto{object-position:calc(100% + var(--alta)*1.26) center} /* il bordo destro taglia il viso a metà */
   .logo{left:24px;top:24px;color:var(--bianco)}
   .menu-btn,.menu{right:14px;top:16px}
   .menu-btn[aria-expanded=false]{color:var(--bianco)}
-  .motto{left:24px;top:auto;bottom:28px;color:var(--bianco);text-align:left}
+  .motto{left:24px;top:50%;transform:translateY(-50%);color:var(--bianco);text-align:left}
   .intro{padding-top:72px}
   .bio{display:block}
   .bio p{margin:40px 0 0 var(--margine);padding:10px 24px 10px 12px}
@@ -102,5 +102,10 @@ footer a{text-decoration:none}
   .progetto p{margin-right:24px;max-width:560px}
   footer{padding:56px 24px;align-items:flex-start}
   footer nav{gap:14px 32px}
+}
+/* Tablet: scritta nera sul muro chiaro, come su computer */
+@media (min-width:600px) and (max-width:900px){
+  .motto{top:27%;color:var(--nero)}
+  .logo,.menu-btn[aria-expanded=false]{color:var(--nero)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu-btn span{transition:none}}
