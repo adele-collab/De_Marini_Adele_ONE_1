@@ -58,9 +58,9 @@ h1{position:relative}
 
 /* Occhiali 3D, dietro al testo */
 .occhiali{--largo:min(62vw,1240px);position:absolute;z-index:0;left:37vw;width:var(--largo);height:calc(var(--largo)*.91);top:calc(var(--alto) + 60px - min(6vw,115px) - var(--largo)*.455)}
-.skills .fascia,.skills .riquadro{mix-blend-mode:multiply} /* il grigio lascia intravedere gli occhiali */
+.skills .fascia,.skills .riquadro{background:rgba(0,0,0,.078)} /* stesso grigio, ma lascia intravedere gli occhiali */
 .occhiali img{width:100%;height:100%;object-fit:contain}
-.occhiali canvas{display:block;cursor:grab;touch-action:pan-y}
+.occhiali canvas{display:block;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .occhiali canvas:active{cursor:grabbing}
 
 /* Progetti */

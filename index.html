@@ -12,7 +12,7 @@
 <!-- Bootstrap 5.3: griglia (container, row, col) e classi di base -->
 <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css">
 <!-- Stile personale: colori, caratteri, posizioni -->
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 
@@ -132,7 +132,7 @@
 <script type="module">
   // il 3D si carica solo quando ci si avvicina alla sezione
   const osserva = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { osserva.disconnect(); import('./js/occhiali.js?v=10'); }
+    if (e.isIntersecting) { osserva.disconnect(); import('./js/occhiali.js?v=14'); }
   }, { rootMargin: '800px' });
   osserva.observe(document.getElementById('occhiali'));
 </script>
