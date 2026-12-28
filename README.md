@@ -5,6 +5,7 @@ Portfolio di Adele De Marini, studentessa di Design all’Università di San Mar
 Sito: https://adele-collab.github.io/De_Marini_Adele_ONE_1/
 
 - `index.html` – la pagina, con tutti i testi
+- `css/bootstrap/` – Bootstrap 5.3 (griglia responsive, licenza MIT)
 - `css/style.css` – colori, caratteri e impaginazione
 - `js/menu.js` – apertura e chiusura del menu
 - `js/occhiali.js` – occhiali 3D nella sezione Skills (velocità e colori in cima al file)
